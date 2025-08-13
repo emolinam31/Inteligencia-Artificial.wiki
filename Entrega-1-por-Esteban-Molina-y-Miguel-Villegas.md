@@ -16,10 +16,10 @@ Por lo que, a partir de esto, podemos inferenciar que será posible resolver est
 
 ## Paso 2: Justificación del algoritmo
 Teniendo en cuenta el problema elegido, para la realización de este trabajo vamos a tener en cuenta los siguientes 3 algoritmos:
-1. **Breadth First Search (DFS):** es un algoritmo que nos permite explorar todos los nodos yendo por niveles de profundidad, es decir, 
+1. **Breadth First Search (DFS):** es un algoritmo que nos permite explorar todos los nodos yendo por niveles de profundidad, es decir, primero revisa la raíz, luego revisa todos los hijos de la raíz, luego todos los hijos de los hijos de la raíz, y así sucesivamente... Este se puede trabajar usando una cola en donde vamos almacenando los nodos, los revisamos, añadimos sus hijos y lo sacamos. 
 
-* **Completitud:** Este visita todos los nodos del árbol; sin embargo,
-* **Optimalidad:**
+* **Completitud:** Este sí es un algoritmo completo ya que explora todos los nodos de una determinada profundidad antes de pasar a la siguiente, es decir, primero explora a todos los hijos de la raíz y ya luego explora a todos los nietos y así sucesivamente. Adicionalmente, si el problema tiene solución, este la va a encontrar siempre, con que se cumpla la condición de que el factor de ramificación sea finito y que la memoria sea suficiente para guardar la frontera.
+* **Optimalidad:** Gracias a que este algoritmo encuentra la solución con el menor número de pasos posible, siempre que todas las acciones tengan el mismo costo, este va a encontrar la solución óptima. Si no hay costos uniformes, entonces no es óptimo.
 * **Complejidad en Memoria:** O(n!).
 * **Complejidad Temporal:** O(n!).
 
