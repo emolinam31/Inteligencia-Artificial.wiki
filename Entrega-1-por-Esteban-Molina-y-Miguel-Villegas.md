@@ -34,7 +34,7 @@ A diferencia del enfoque codicioso que solo mira la heurística, **A\*** utiliza
 > - **Complejidad Temporal:** $O(b^d)$; siendo **b** el factor de ramificación y **d** la profundidad del árbol.
 
 
-3. **Branch and Bound:** 
+3. **Branch and Bound:** este explora sistemáticamente el espacio de soluciones, pero descarta (poda) ramas completas si sabe que no pueden mejorar la mejor solución encontrada hasta el momento. En el 8-puzzle, se puede usar para buscar soluciones óptimas evitando expandir estados que ya son peores que una solución parcial conocida. Para usarlo es necesario tener una función de costos que guíe la exploración. 
 
 
 ## Paso 3: Definición del espacio de estados
