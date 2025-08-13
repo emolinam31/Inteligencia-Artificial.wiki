@@ -5,9 +5,9 @@ Para la elaboración de la primera parte de este trabajo, decidimos enfrentarnos
 El problema del 8-puzzle consiste en que, a partir de un tablero de 3x3 con 9 casillas de las cuales en 8 de ellas hay un número (del 1 al 8 claramente) y la casilla restante se encuentra vacía (que para efectos de un más fácil entendimiento lo representaremos con un 0); se deben mover los números o las casillas buscando alcanzar el estado final deseado. Por ejemplo:
 
 ```plaintext
-1   2   3             1   2   3
-4   0   6   -> ... -> 4   5   6
-7   5   8             7   8
+1   2   3               1   2   3
+4   0   6   -> ... ->   4   5   6
+7   5   8               7   8
 ```
 
 
