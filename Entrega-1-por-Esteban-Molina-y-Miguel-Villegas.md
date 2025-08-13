@@ -30,8 +30,8 @@ A diferencia del enfoque codicioso que solo mira la heurística, **A\*** utiliza
 > - **Optimalidad:** Depende de que la heurística cumpla:  
 >> - **Admisibilidad:** h(n) ≤ h\*(n), donde h\*(n) es el costo real mínimo desde *n* hasta la meta.  
 >> - **Consistencia:** Una heurística h(n) es consistente si para cada nodo *n* y cada sucesor *n'* generado por la acción *a*: h(n) ≤ c(n,a,n') + h(n'); donde c(n,a,n') es el costo de ir de *n* a *n'* mediante *a*.
-> - **Complejidad en Memoria:** $O(b^d)$.
-> - **Complejidad Temporal:** $O(b^d)$.
+> - **Complejidad en Memoria:** $O(b^d)$; siendo **b** el factor de ramificación y **d** la profundidad del árbol.
+> - **Complejidad Temporal:** $O(b^d)$; siendo **b** el factor de ramificación y **d** la profundidad del árbol.
 
 
 3. **Branch and Bound:** 
