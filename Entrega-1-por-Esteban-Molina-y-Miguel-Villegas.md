@@ -19,18 +19,12 @@ Teniendo en cuenta el problema elegido, para la realización de este trabajo vam
 1. **Breadth First Search (DFS):** Es un algoritmo que nos permite explorar todos los nodos yendo por niveles de profundidad, es decir, primero revisa la raíz, luego revisa todos los hijos de la raíz, luego todos los hijos de los hijos de la raíz, y así sucesivamente... Este se puede trabajar usando una cola en donde vamos almacenando los nodos, los revisamos, añadimos sus hijos y lo sacamos. 
 
 > - **Completitud:** Este sí es un algoritmo completo ya que explora todos los nodos de una determinada profundidad antes de pasar a la siguiente, es decir, primero explora a todos los hijos de la raíz y ya luego explora a todos los nietos y así sucesivamente. Adicionalmente, si el problema tiene solución, este la va a encontrar siempre, con que se cumpla la condición de que el factor de ramificación sea finito y que la memoria sea suficiente para guardar la frontera.
-
 > - **Optimalidad:** Gracias a que este algoritmo encuentra la solución con el menor número de pasos posible, siempre que todas las acciones tengan el mismo costo, este va a encontrar la solución óptima. Si no hay costos uniformes, entonces no es óptimo.
-
 > - **Complejidad en Memoria:** O(n!).
-
 > - **Complejidad Temporal:** O(n!).
 
 2. **A\* Search:**  Este combina las ventajas de la búsqueda codiciosa con la consideración del costo del camino.  
-A diferencia del enfoque codicioso que solo mira la heurística, **A\*** utiliza una función de evaluación que suma: **f(n) = g(n) + h(n)**. Donde:
-- **f(n)** → Valor de evaluación total del nodo.
-- **g(n)** → Costo real del camino desde el nodo inicial hasta *n*.
-- **h(n)** → Estimación heurística del costo desde *n* hasta la meta.
+A diferencia del enfoque codicioso que solo mira la heurística, **A\*** utiliza una función de evaluación que suma: **f(n) = g(n) + h(n)**. Donde: **f(n)** es el valor de evaluación total del nodo; **g(n)** es el costo real del camino desde el nodo inicial hasta *n*; y **h(n)** es la estimación heurística del costo desde *n* hasta la meta.
 
 > - **Completitud:** Sí es completo; siempre que exista una solución, la encontrará.  
 > - **Optimalidad:** Depende de que la heurística cumpla:  
