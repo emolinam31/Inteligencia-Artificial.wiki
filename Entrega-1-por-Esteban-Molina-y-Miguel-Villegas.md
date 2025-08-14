@@ -74,7 +74,32 @@ De forma general, el agente puede moverse 1 casilla a la vez hacia arriba, abajo
 * **Casilla 9:** casilla 8, casilla 6
 
 ### Función (Modelo) de Transición:
-$F(e_a, a) = e_n$; donde "**F**" es la función de transición, "$e_a$" es el estado actual, "**a**" es la acción, y "$e_n$" es el nuevo estado.
+$F(e_a, a) = e_n$; donde "**F**" es la función de transición, $e_a$ es el estado actual, "**a**" es la acción (ar, ab, de, iz), y $e_n$ es el nuevo estado.
+* F(1, de) = 2
+* F(1, ab) = 4
+* F(2, iz) = 1
+* F(2, ab) = 5
+* F(2, de) = 3
+* F(3, iz) = 2
+* F(3, ab) = 6
+* F(4, ar) = 1
+* F(4, ab) = 7
+* F(4, de) = 5
+* F(5, ar) = 2
+* F(5, iz) = 4
+* F(5, de) = 6
+* F(5, ab) = 8
+* F(6, ar) = 3
+* F(6, iz) = 5
+* F(6, ab) = 9
+* F(7, ar) = 4
+* F(7, de) = 8
+* F(8, iz) = 7
+* F(8, ar) = 5
+* F(8, de) = 9
+* F(9, iz) = 8
+* F(9, ar) = 6
+
 ### Costo de las Acciones: 
 Todas las acciones tienen el mismo costo: 1.
 
