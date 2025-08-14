@@ -7,7 +7,7 @@ El problema del 8-puzzle consiste en que, a partir de un tablero de 3x3 con 9 ca
 ```plaintext
 1   2   3               1   2   3
 4   0   6   -> ... ->   4   5   6
-7   5   8               7   8
+7   5   8               7   8   0
 ```
 
 
