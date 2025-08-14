@@ -106,6 +106,14 @@ Todas las acciones tienen el mismo costo: 1.
 ***
 
 ## Paso 4: Diseño de la heurística
+Como usaremos el algoritmo de A* Search, el cual es uno de búsqueda informada, para aplicarlo correctamente necesitaremos usar una heurística, y encontramos dos posibles: la heurística de las casillas mal acomodadas y la heurística de la distancia Manhattan. En este caso, consideramos que puede ser mejor usar la segunda, por lo que la definiremos a continuación.
+
+**Heurística de la Distancia Manhattan:** Esta heurística calcula la suma de las distancias Manhattan (distancia en cuadrícula) entre la posición actual de cada ficha y su posición objetivo. La distancia Manhattan para una ficha es la diferencia absoluta entre su fila y columna actuales y su fila y columna objetivo. Su definición matemática para matrices (como es este caso) es la siguiente:
+
+$h(n) = Σ_{i∈{1..8}} ( |x_i − x_i*| + |y_i − y_i*| )$
+donde $(x_i, y_i)$ es la posición actual de la ficha $i$, $(x_i*, y_i*)$ es su posición objetivo, y no se incluye el espacio vacío.
+
+
 
 ***
 
