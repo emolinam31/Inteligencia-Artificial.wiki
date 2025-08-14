@@ -13,6 +13,7 @@ El problema del 8-puzzle consiste en que, a partir de un tablero de 3x3 con 9 ca
 
 Por lo que, a partir de esto, podemos inferenciar que será posible resolver este problema usando algunos de los algoritmos de búsqueda informada y no informada, vistos en clase, como el DFS, el BFS o el A*; al igual que otros que aun no hemos visto pero que posiblemente sean más óptimos para alcanzar la solución deseada, como el "Branch and Bound".
 
+***
 
 ## Paso 2: Justificación del algoritmo
 Teniendo en cuenta el problema elegido, para la realización de este trabajo vamos a tener en cuenta los siguientes 3 algoritmos:
@@ -45,25 +46,46 @@ A diferencia del enfoque codicioso que solo mira la heurística, **A\*** utiliza
 ### **Conclusión:** 
 A partir de las descripciones dadas en este apartado, se podría intuir que el "peor" algoritmo de los tres dados sería el BFS ya que este explora todos los nodos en la profundidad actual, lo cual lo puede volver ineficiente al no priorizar caminos que sean prometedores. Por lo tanto, parecería que la decisión está entre A* y Branch and Bound, sin embargo, debido a que en este materia solo hemos visto el primero (A*), este será el que usaremos para resolver el problema. El A* es un algoritmo completo y óptimo (si usamos una heurística admisible); y tiene unas complejidades en memoria y tiempo que son bastante adecuadas.
 
+***
+
 ## Paso 3: Definición del espacio de estados
 Para la simplificación del problema, consideramos que es mejor, en vez de pensar en que todas las casillas pueden moverse hacia la casilla vacía, que la casilla vacía es la única que se moverá; por lo que queda claro que esta casilla solo puede moverse en cuatro sentidos: arriba, abajo, derecha o izquierda (teniendo en cuenta que si está en alguna columna o fila de un extremo, no podrá moverse en una dirección, p.e. si está en la columna de más a la izquierda solo podrá moverse a la derecha, arriba o abajo); que no puede moverse en diagonal y que solo puede moverse un paso a la vez.
 
 ### Estados:
 Como ya lo mencionamos, el tablero del 8-puzzle es un tablero (o matriz) 3x3 con "i" siendo las filas y "j" las columnas empezando desde el índice 0 hasta el índice 2 (0, 1 y 2). Por ejemplo, la casilla de más arriba a la izquierda sería la (0, 0). Por lo tanto, un estado se representará como la posición del agente en el tablero, de la siguiente forma: ($i_k$, $j_k$).
 
-Como ya dijimos, el agente (la casilla que se moverá) es la casilla vacía, por lo que los posible estados de este son: 
-(0, 0)   (0, 1)   (0, 2)
-(1, 0)   (1, 1)   (1, 2)
-(2, 0)   (2, 1)   (2, 2)
+Como ya dijimos, el agente (la casilla que se moverá) es la casilla vacía (0 inicialmente), por lo que los posible estados de este son: 
+```plaintext
+(0, 0)   (0, 1)   (0, 2)        (1)   (2)   (3)
+(1, 0)   (1, 1)   (1, 2)   ==   (4)   (5)   (6)
+(2, 0)   (2, 1)   (2, 2)        (7)   (8)   (9)
+```
 
 ### Acciones:
-De forma general, el agente puede moverse 1 casilla a la vez hacia arriba, abajo, a la derecha o a la izquierda. 
+De forma general, el agente puede moverse 1 casilla a la vez hacia arriba, abajo, a la derecha o a la izquierda. Sin embargo, la definición exhaustiva de las acciones disponibles en cada caso es:
+* **Casilla 1:** casilla 2, casilla 4
+* **Casilla 2:** casilla 1, casilla 5, casilla 3
+* **Casilla 3:** casilla 2, casilla 6
+* **Casilla 4:** casilla 1, casilla 7, casilla 5
+* **Casilla 5:** casilla 2, casilla 4, casilla 6, casilla 8
+* **Casilla 6:** casilla 3, casilla 5, casilla 9
+* **Casilla 7:** casilla 4, casilla 8
+* **Casilla 8:** casilla 7, casilla 5, casilla 9
+* **Casilla 9:** casilla 8, casilla 6
 
 ### Función (Modelo) de Transición:
-### Costo de las Acciones:
+$F(e_a, a) = e_n$; donde "**F**" es la función de transición, "$e_a$" es el estado actual, "**a**" es la acción, y "$e_n$" es el nuevo estado.
+### Costo de las Acciones: 
+Todas las acciones tienen el mismo costo: 1.
+
+***
 
 ## Paso 4: Diseño de la heurística
 
+***
+
 ## Paso 5: Desarrollo del código
+
+***
 
 ## Paso 6: Presentación de resultados
