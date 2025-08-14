@@ -49,7 +49,16 @@ A partir de las descripciones dadas en este apartado, se podría intuir que el "
 Para la simplificación del problema, consideramos que es mejor, en vez de pensar en que todas las casillas pueden moverse hacia la casilla vacía, que la casilla vacía es la única que se moverá; por lo que queda claro que esta casilla solo puede moverse en cuatro sentidos: arriba, abajo, derecha o izquierda (teniendo en cuenta que si está en alguna columna o fila de un extremo, no podrá moverse en una dirección, p.e. si está en la columna de más a la izquierda solo podrá moverse a la derecha, arriba o abajo); que no puede moverse en diagonal y que solo puede moverse un paso a la vez.
 
 ### Estados:
+Como ya lo mencionamos, el tablero del 8-puzzle es un tablero (o matriz) 3x3 con "i" siendo las filas y "j" las columnas empezando desde el índice 0 hasta el índice 2 (0, 1 y 2). Por ejemplo, la casilla de más arriba a la izquierda sería la (0, 0). Por lo tanto, un estado se representará como la posición del agente en el tablero, de la siguiente forma: ($i_k$, $j_k$).
+
+Como ya dijimos, el agente (la casilla que se moverá) es la casilla vacía, por lo que los posible estados de este son: 
+(0, 0)   (0, 1)   (0, 2)
+(1, 0)   (1, 1)   (1, 2)
+(2, 0)   (2, 1)   (2, 2)
+
 ### Acciones:
+De forma general, el agente puede moverse 1 casilla a la vez hacia arriba, abajo, a la derecha o a la izquierda. 
+
 ### Función (Modelo) de Transición:
 ### Costo de las Acciones:
 
