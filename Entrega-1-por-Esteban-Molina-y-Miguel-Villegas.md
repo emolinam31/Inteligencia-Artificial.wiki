@@ -34,8 +34,12 @@ A diferencia del enfoque codicioso que solo mira la heurística, **A\*** utiliza
 > - **Complejidad Temporal:** $O(b^d)$; siendo **b** el factor de ramificación y **d** la profundidad del árbol.
 
 
-3. **Branch and Bound:** este explora sistemáticamente el espacio de soluciones, pero descarta (poda) ramas completas si sabe que no pueden mejorar la mejor solución encontrada hasta el momento. En el 8-puzzle, se puede usar para buscar soluciones óptimas evitando expandir estados que ya son peores que una solución parcial conocida. Para usarlo es necesario tener una función de costos que guíe la exploración. 
+3. **Branch and Bound:** Este explora sistemáticamente el espacio de soluciones, pero descarta (poda) ramas completas si sabe que no pueden mejorar la mejor solución encontrada hasta el momento. En el 8-puzzle, se puede usar para buscar soluciones óptimas evitando expandir estados que ya son peores que una solución parcial conocida. Para usarlo es necesario tener una función de costos que guíe la exploración. Acá también aparece el concepto de la cota, que es el costo total de la mejor solución encontrada hasta ahora.
 
+> - **Completitud:** Este será completo si se exploran todas las ramas cuyo costo sea menor a la cota (y se actualiza esta correctamente).
+> - **Optimalidad:** Este será óptimo siempre que se use una función de costo exacta o una heurística admisible.
+> - **Complejidad en Memoria:** O($n^2$).
+> - **Complejidad Temporal:** O($n^2 * n!$).
 
 ## Paso 3: Definición del espacio de estados
 
