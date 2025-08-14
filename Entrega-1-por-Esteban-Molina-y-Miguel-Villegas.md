@@ -114,6 +114,11 @@ $h(n) = Σ_{i∈{1..8}} ( |x_i − x_i*| + |y_i − y_i*| )$
 donde $(x_i, y_i)$ es la posición actual de la ficha $i$, $(x_i*, y_i*)$ es su posición objetivo, y no se incluye el espacio vacío.
 
 
+La distancia Manhattan es, entonces, una heurística utilizada para determinar la distancia entre dos puntos en un camino con forma de cuadrícula. A diferencia de la distancia euclidiana, que mide la línea más corta posible entre dos puntos, la distancia Manhattan mide la suma de las diferencias absolutas entre las coordenadas de los puntos. Esta debe desplazarse siguiendo las líneas de la cuadrícula.
+
+Para el problema del 8-puzzle, la heurística de la distancia Manhattan es admisible y consistente. Es **admisible** porque nunca sobreestima, porque mide el mínimo de movimientos si no hubiera bloqueos. Sabemos que h(n) = suma de las distancias Manhattan de cada ficha hasta su posición objetivo. Por lo que cada movimiento de una ficha solo puede acercarla o alejarla en 1 casilla en fila o columna. Por lo tanto, la distancia Manhattan de una ficha es el número mínimo de movimientos necesarios para colocarla en su lugar ignorando las demás fichas. Como la interacción con otras fichas nunca puede reducir el número de movimientos mínimos, sino mantenerlo o aumentarlo, h(n) ≤ costo real.
+
+Y es **consistente** porque al mover una ficha, la diferencia de heurística es ≤ al costo del movimiento (1). Pasar de $n$ a $n'$ implica mover una ficha al espacio vacío. Ese movimiento cambia la distancia Manhattan de esa ficha en exactamente 1 unidad (la reduce en 1 si la mueve hacia su meta, la aumenta en 1 si la aleja). Todas las demás fichas mantienen su distancia. Por lo tanto: $h(n) - h(n') \leq 1 \quad\Rightarrow\quad h(n) \leq 1 + h(n')$
 
 ***
 
