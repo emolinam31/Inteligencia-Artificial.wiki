@@ -42,7 +42,8 @@ A diferencia del enfoque codicioso que solo mira la heurística, **A\*** utiliza
 > - **Complejidad Temporal:** O($n^2 * n!$).
 
 
-**Conclusión:** A partir de las descripciones dadas en este apartado, se podría intuir que el "peor" algoritmo de los tres dados sería el BFS ya que este explora todos los nodos en la profundidad actual, lo cual lo puede volver ineficiente al no priorizar caminos que sean prometedores. Por lo tanto, parecería que la decisión está entre A* y Branch and Bound, sin embargo, debido a que en este materia solo hemos visto el primero (A*), este será el que usaremos para resolver el problema. El A* es un algoritmo completo y óptimo (si usamos una heurística admisible); y tiene unas complejidades en memoria y tiempo que son bastante adecuadas.
+### **Conclusión:** 
+A partir de las descripciones dadas en este apartado, se podría intuir que el "peor" algoritmo de los tres dados sería el BFS ya que este explora todos los nodos en la profundidad actual, lo cual lo puede volver ineficiente al no priorizar caminos que sean prometedores. Por lo tanto, parecería que la decisión está entre A* y Branch and Bound, sin embargo, debido a que en este materia solo hemos visto el primero (A*), este será el que usaremos para resolver el problema. El A* es un algoritmo completo y óptimo (si usamos una heurística admisible); y tiene unas complejidades en memoria y tiempo que son bastante adecuadas.
 
 ## Paso 3: Definición del espacio de estados
 
