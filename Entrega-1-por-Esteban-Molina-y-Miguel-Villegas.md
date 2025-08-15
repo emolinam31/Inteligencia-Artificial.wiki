@@ -49,12 +49,43 @@ A partir de las descripciones dadas en este apartado, se podría intuir que el "
 ***
 
 ## Paso 3: Definición del espacio de estados
-Para la simplificación del problema, consideramos que es mejor, en vez de pensar en que todas las casillas pueden moverse hacia la casilla vacía, que la casilla vacía es la única que se moverá; por lo que queda claro que esta casilla solo puede moverse en cuatro sentidos: arriba, abajo, derecha o izquierda (teniendo en cuenta que si está en alguna columna o fila de un extremo, no podrá moverse en una dirección, p.e. si está en la columna de más a la izquierda solo podrá moverse a la derecha, arriba o abajo); que no puede moverse en diagonal y que solo puede moverse un paso a la vez.
+Para simplificar el problema, consideramos que el **agente** es la **casilla vacía** (representada por 0) y que es **ella la que se mueve** en lugar de pensar que se mueven todas las fichas hacia el hueco.  
 
-### Estados:
-Como ya lo mencionamos, el tablero del 8-puzzle es un tablero (o matriz) 3x3 con "i" siendo las filas y "j" las columnas empezando desde el índice 0 hasta el índice 2 (0, 1 y 2). Por ejemplo, la casilla de más arriba a la izquierda sería la (0, 0). Por lo tanto, un estado se representará como la posición del agente en el tablero, de la siguiente forma: ($i_k$, $j_k$).
+La casilla vacía solo puede desplazarse **un paso** por movimiento, en una de las cuatro direcciones posibles:
+- **Arriba (ar)**
+- **Abajo (ab)**
+- **Izquierda (iz)**
+- **Derecha (de)**
 
-Como ya dijimos, el agente (la casilla que se moverá) es la casilla vacía (0 inicialmente), por lo que los posible estados de este son: 
+> Restricciones:
+> - Si el hueco está en un borde, no podrá moverse hacia fuera del tablero (por ejemplo, si está en la columna más a la izquierda, no podrá moverse a la izquierda).
+> - No se permiten movimientos en diagonal.
+
+---
+
+#### ¿Qué es el espacio de estados?
+El **espacio de estados** es el conjunto de todas las configuraciones posibles del tablero que pueden alcanzarse desde algún estado inicial válido.  
+
+En el 8-puzzle:
+- El tablero tiene 9 posiciones (8 fichas y 1 hueco).
+- Sin restricciones, hay \(9! = 362\,880\) permutaciones posibles.
+- Debido a una propiedad de **paridad** (invariante de permutaciones), **solo la mitad** de estas configuraciones son alcanzables desde cualquier estado inicial.
+- Por lo tanto, el tamaño real del espacio de estados es:
+
+$|S| = (9!) / 2 = 181,440$ **estados alcanzables**
+
+
+Cada **estado** se define por:
+1. La posición del hueco (agente).
+2. La disposición de las 8 fichas en el tablero.
+
+---
+
+#### Representación de estados
+El tablero del 8-puzzle es una matriz de 3×3 con índices de fila \(i\) y columna \(j\) que van de 0 a 2.  
+
+Ejemplo de indexación:
+ 
 ```plaintext
 (0, 0)   (0, 1)   (0, 2)        (1)   (2)   (3)
 (1, 0)   (1, 1)   (1, 2)   ==   (4)   (5)   (6)
@@ -74,7 +105,17 @@ De forma general, el agente puede moverse 1 casilla a la vez hacia arriba, abajo
 * **Casilla 9:** casilla 8, casilla 6
 
 ### Función (Modelo) de Transición:
-$F(e_a, a) = e_n$; donde "**F**" es la función de transición, $e_a$ es el estado actual, "**a**" es la acción (ar, ab, de, iz), y $e_n$ es el nuevo estado.
+Definimos la función:
+
+$F(e_a, a) = e_n$
+
+Donde:
+- \(F\) es la función de transición.
+- \(e_a\) es el estado actual.
+- \(a\) es la acción (ar, ab, de, iz).
+- \(e_n\) es el nuevo estado resultante.
+
+Ejemplos:
 * F(1, de) = 2
 * F(1, ab) = 4
 * F(2, iz) = 1
@@ -101,8 +142,9 @@ $F(e_a, a) = e_n$; donde "**F**" es la función de transición, $e_a$ es el esta
 * F(9, ar) = 6
 
 ### Costo de las Acciones: 
-Todas las acciones tienen el mismo costo: 1.
+Todas las acciones tienen el mismo costo:
 
+$\text{Costo}(a) = 1$
 ***
 
 ## Paso 4: Diseño de la heurística
