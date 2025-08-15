@@ -63,7 +63,7 @@ La casilla vacía solo puede desplazarse **un paso** por movimiento, en una de l
 
 ---
 
-#### ¿Qué es el espacio de estados?
+#### Espacio de estados
 El **espacio de estados** es el conjunto de todas las configuraciones posibles del tablero que pueden alcanzarse desde algún estado inicial válido.  
 
 En el 8-puzzle:
