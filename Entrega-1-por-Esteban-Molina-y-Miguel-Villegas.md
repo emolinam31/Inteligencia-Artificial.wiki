@@ -127,3 +127,18 @@ Y es **consistente** porque al mover una ficha, la diferencia de heurística es 
 ***
 
 ## Paso 6: Presentación de resultados
+
+# Solución Problema 2 (GA): 
+
+## Descripción del problema
+El problema seleccionado tiene como objetivo construir un horario semanal que asigne bloques de tiempo las actividades que arbitrariamente seleccionaremos (clases obligatorias, estudio, gimnasio y ocio) con una disponibilidad en terminos de tiempo semanal que estableceremos entre las 06:00 y 22:00 desde el dia lunes a domingo para un total horario disponible de 112 horas (toda la semana de 6:00 am a 10 pm). Debo respetar restricciones como: restringir que el horario establecido para una actividad no se pueda ver compartido por el horario de otra actividad de ninguna forma, asistir a todas las clases en sus horas fijas, cumplir un mínimo de horas de estudio por materia, planear 3 sesiones de gimnasio a la semana en días no consecutivos y dejar al menos un bloque diario libre para descansos o imprevistos. Busco un horario balanceado y realista que maximice el cumplimiento de objetivos y preferencias.
+Vamos a establecer la duracion de las actividades a partir de bloques equivalentes a 2 horas por lo que en otras palabras la disponibilidad total es de 56 Bloques semanales a repartir entre:
+- 25 Clases de asistencia obligatoria semanales (1 clases equivale a un bloque)(50H).
+- 5 Sesiones de gimnasio semanales (1 sesión de gimnsasio equivale a un bloque)(10H).
+- 7 sesiones de estudio semanales (1 sesión de estudio equivale a un bloque)(14H).
+- Sesiones de ocio limitadas a la disponibilidad horaria predispuesta anteriormente (Horas de ocio <= 74).
+
+## Tipo de problema
+Nuestro problema seleccionado es un problema de *programacion* debido a que se deben ordenar, organizar y optimizar una serie de bloques horarios en base a unos recursos limitados que en este caso son las horas semanales asignadas a cada actividad definida en la descripción del problema.
+
+##
