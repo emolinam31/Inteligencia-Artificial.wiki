@@ -110,10 +110,10 @@ Definimos la función:
 $F(e_a, a) = e_n$
 
 Donde:
-- \(F\) es la función de transición.
-- \(e_a\) es el estado actual.
-- \(a\) es la acción (ar, ab, de, iz).
-- \(e_n\) es el nuevo estado resultante.
+- $(F)$ es la función de transición.
+- $(e_a)$ es el estado actual.
+- $(a)$ es la acción (ar, ab, de, iz).
+- $(e_n)$ es el nuevo estado resultante.
 
 Ejemplos:
 * F(1, de) = 2
