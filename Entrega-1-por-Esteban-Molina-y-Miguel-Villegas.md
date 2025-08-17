@@ -165,10 +165,250 @@ Y es **consistente** porque al mover una ficha, la diferencia de heurística es 
 ***
 
 ## Paso 5: Desarrollo del código
+El código que contiene la solución del problema se encuentra en el siguiente link: https://github.com/emolinam31/Inteligencia-Artificial/blob/main/Entrega1/Agent/main.py
 
 ***
 
 ## Paso 6: Presentación de resultados
+Un ejemplo de la ejecución del código es el siguiente:
+
+```plaintext
+Estado inicial del 8-puzzle:
++---+---+---+
+| 5 | 8 |   |
++---+---+---+
+| 2 | 7 | 3 |
++---+---+---+
+| 4 | 6 | 1 |
++---+---+---+
+
+Resolviendo con A*...
+Solución encontrada en 22 pasos:
+Costo: 22
+
+Estado inicial:
++---+---+---+
+| 5 | 8 |   |
++---+---+---+
+| 2 | 7 | 3 |
++---+---+---+
+| 4 | 6 | 1 |
++---+---+---+
+
+Paso 1: Movimiento Abajo
++---+---+---+
+| 5 | 8 | 3 |
++---+---+---+
+| 2 | 7 |   |
++---+---+---+
+| 4 | 6 | 1 |
++---+---+---+
+
+Paso 2: Movimiento Abajo
++---+---+---+
+| 5 | 8 | 3 |
++---+---+---+
+| 2 | 7 | 1 |
++---+---+---+
+| 4 | 6 |   |
++---+---+---+
+
+Paso 3: Movimiento Izquierda
++---+---+---+
+| 5 | 8 | 3 |
++---+---+---+
+| 2 | 7 | 1 |
++---+---+---+
+| 4 |   | 6 |
++---+---+---+
+
+Paso 4: Movimiento Arriba
++---+---+---+
+| 5 | 8 | 3 |
++---+---+---+
+| 2 |   | 1 |
++---+---+---+
+| 4 | 7 | 6 |
++---+---+---+
+
+Paso 5: Movimiento Arriba
++---+---+---+
+| 5 |   | 3 |
++---+---+---+
+| 2 | 8 | 1 |
++---+---+---+
+| 4 | 7 | 6 |
++---+---+---+
+
+Paso 6: Movimiento Izquierda
++---+---+---+
+|   | 5 | 3 |
++---+---+---+
+| 2 | 8 | 1 |
++---+---+---+
+| 4 | 7 | 6 |
++---+---+---+
+
+Paso 7: Movimiento Abajo
++---+---+---+
+| 2 | 5 | 3 |
++---+---+---+
+|   | 8 | 1 |
++---+---+---+
+| 4 | 7 | 6 |
++---+---+---+
+
+Paso 8: Movimiento Abajo
++---+---+---+
+| 2 | 5 | 3 |
++---+---+---+
+| 4 | 8 | 1 |
++---+---+---+
+|   | 7 | 6 |
++---+---+---+
+
+Paso 9: Movimiento Derecha
++---+---+---+
+| 2 | 5 | 3 |
++---+---+---+
+| 4 | 8 | 1 |
++---+---+---+
+| 7 |   | 6 |
++---+---+---+
+
+Paso 10: Movimiento Arriba
++---+---+---+
+| 2 | 5 | 3 |
++---+---+---+
+| 4 |   | 1 |
++---+---+---+
+| 7 | 8 | 6 |
++---+---+---+
+
+Paso 11: Movimiento Derecha
++---+---+---+
+| 2 | 5 | 3 |
++---+---+---+
+| 4 | 1 |   |
++---+---+---+
+| 7 | 8 | 6 |
++---+---+---+
+
+Paso 12: Movimiento Abajo
++---+---+---+
+| 2 | 5 | 3 |
++---+---+---+
+| 4 | 1 | 6 |
++---+---+---+
+| 7 | 8 |   |
++---+---+---+
+
+Paso 13: Movimiento Izquierda
++---+---+---+
+| 2 | 5 | 3 |
++---+---+---+
+| 4 | 1 | 6 |
++---+---+---+
+| 7 |   | 8 |
++---+---+---+
+
+Paso 14: Movimiento Izquierda
++---+---+---+
+| 2 | 5 | 3 |
++---+---+---+
+| 4 | 1 | 6 |
++---+---+---+
+|   | 7 | 8 |
++---+---+---+
+
+Paso 15: Movimiento Arriba
++---+---+---+
+| 2 | 5 | 3 |
++---+---+---+
+|   | 1 | 6 |
++---+---+---+
+| 4 | 7 | 8 |
++---+---+---+
+
+Paso 16: Movimiento Derecha
++---+---+---+
+| 2 | 5 | 3 |
++---+---+---+
+| 1 |   | 6 |
++---+---+---+
+| 4 | 7 | 8 |
++---+---+---+
+
+Paso 17: Movimiento Arriba
++---+---+---+
+| 2 |   | 3 |
++---+---+---+
+| 1 | 5 | 6 |
++---+---+---+
+| 4 | 7 | 8 |
++---+---+---+
+
+Paso 18: Movimiento Izquierda
++---+---+---+
+|   | 2 | 3 |
++---+---+---+
+| 1 | 5 | 6 |
++---+---+---+
+| 4 | 7 | 8 |
++---+---+---+
+
+Paso 19: Movimiento Abajo
++---+---+---+
+| 1 | 2 | 3 |
++---+---+---+
+|   | 5 | 6 |
++---+---+---+
+| 4 | 7 | 8 |
++---+---+---+
+
+Paso 20: Movimiento Abajo
++---+---+---+
+| 1 | 2 | 3 |
++---+---+---+
+| 4 | 5 | 6 |
++---+---+---+
+|   | 7 | 8 |
++---+---+---+
+
+Paso 21: Movimiento Derecha
++---+---+---+
+| 1 | 2 | 3 |
++---+---+---+
+| 4 | 5 | 6 |
++---+---+---+
+| 7 |   | 8 |
++---+---+---+
+
+Paso 22: Movimiento Derecha
++---+---+---+
+| 1 | 2 | 3 |
++---+---+---+
+| 4 | 5 | 6 |
++---+---+---+
+| 7 | 8 |   |
++---+---+---+
+
+
+Path de acciones para llegar al objetivo:
+==================================================
+
+Secuencia: ['Abajo', 'Abajo', 'Izquierda', 'Arriba', 'Arriba', 'Izquierda', 'Abajo', 'Abajo', 'Derecha', 'Arriba', 'Derecha', 'Abajo', 'Izquierda', 'Izquierda', 'Arriba', 'Derecha', 'Arriba', 'Izquierda', 'Abajo', 'Abajo', 'Derecha', 'Derecha']
+
+Camino: Abajo → Abajo → Izquierda → Arriba → Arriba → Izquierda → Abajo → Abajo → Derecha → Arriba → Derecha → Abajo → Izquierda → Izquierda → Arriba → Derecha → Arriba → Izquierda → Abajo → Abajo → Derecha → Derecha
+
+
+Estadísticas de búsqueda:
+==============================
+Nodos explorados: 736
+Longitud de la solución: 22 movimientos
+Costo total: 22
+Tiempo de ejecución: 0.0023 segundos
+```
 
 # Solución Problema 2 (GA): 
 
