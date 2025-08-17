@@ -184,10 +184,85 @@ Vamos a establecer la duracion de las actividades a partir de bloques equivalent
 Nuestro problema seleccionado es un problema de *programacion* debido a que se deben ordenar, organizar y optimizar una serie de bloques horarios en base a unos recursos limitados que en este caso son las horas semanales asignadas a cada actividad definida en la descripción del problema.
 
 ## Argumentación y Sustentación de efectividad 
-- Búsqueda combinatoria enorme. Hay 56 bloques; 25 quedan fijos para CLASE, así que ~31 bloques son asignables entre {GYM,ESTUDIO,OCIO,LIBRE}. El espacio aproximado es 4^{31}\approx 4.6\times 10^{18} configuraciones → un método exacto es inviable.
-- Restricciones y preferencias múltiples. Tienes restricciones duras (clases fijas, cuotas de GYM y ESTUDIO, ≥1 LIBRE/día) y preferencias suaves (evitar GYM en días consecutivos, premiar ESTUDIO contiguo, priorizar OCIO en finde). Los GA permiten mezclar penalizaciones y recompensas y reparar soluciones tras operadores aleatorios.
-- Problema típico de scheduling NP-difícil. Los GA encuentran buenas soluciones factibles en tiempos razonables sin requerir derivadas ni convexidad.
-- Flexibilidad. Ajustar pesos/condiciones es sencillo (p. ej., endurecer “no consecutivos”, cambiar cuotas, etc.).
+### Por qué un GA es ideal para la solución de nuestro problema:
+1. Espacio de Soluciones Complejo y Grande
+Nuestro problema tiene un espacio de búsqueda enorme:
+7 días × 8 bloques = 56 posiciones temporales
+5 tipos de actividades diferentes
+Posibles combinaciones: 5^56 = un número astronómicamente grande
+Por lo que Métodos de busqueda exactos (como fuerza bruta) serían computacionalmente inviables.
+en cambio nuesto GA Explora el espacio de manera inteligente, no exhaustiva.
+2. nuestro problema es de asignación combinatoria:
+Cada bloque debe tener exactamente una actividad
+Las actividades tienen cantidades fijas que distribuir
+El orden y la distribución importan
+Los algoritmos genéticos son excelentes para problemas combinatorios porque pueden explorar diferentes combinaciones eficientemente,
+los operadores de cruce y mutación generan nuevas combinaciones válidas y por ultimo la población mantiene diversidad de soluciones.
+3. Optimización Multi-Objetivo
+Nuestro problema busca optimizar multiples objetivos de forma simultanea, por lo que escoger un GA nos permite manejar estos objetivos a través de la funcion fitness que combina todos estos criterios.
+4. Balance entre exploración y explotación:
+Exploración: Probar diferentes distribuciones de actividades
+Explotación: Refinar las mejores soluciones encontradas
+¿Cómo lo logra el GA?
+Mutación: Explora nuevas regiones del espacio de soluciones
+Cruce: Combina características prometedoras de diferentes horarios
+Selección: Se enfoca en las mejores soluciones
+Elitismo: Preserva las mejores soluciones encontradas
 
-## Representación de la solución 
+## Representación de la solución y evaluación de calidad
+Representación del cromosoma
 
+El cromosoma es una lista de 56 genes, cada uno representa un bloque de 2 h en el rango 06:00–22:00 para los 7 días.
+
+Cada gen toma uno de estos valores: CLASE, GYM, ESTUDIO, OCIO, LIBRE.
+
+Las clases fijas ocupan posiciones inmutables del cromosoma.
+
+<img width="737" height="116" alt="image" src="https://github.com/user-attachments/assets/8c93ed14-9b14-43e2-8f8a-b064ecfc20ce" />
+
+### Representación del genoma 
+<img width="702" height="65" alt="image" src="https://github.com/user-attachments/assets/d37af179-2d14-454b-b269-8d85bed3159b" />
+
+### Mapeo de posiciones
+<img width="773" height="332" alt="image" src="https://github.com/user-attachments/assets/952558b4-40dd-4ec8-a50e-82cffa877348" />
+
+### Evaluación de calidad (fitness)
+
+La función fitness devuelve un valor a maximizar: mayor fitness = mejor horario. Se compone de penalizaciones (restricciones) y recompensas (preferencias).
+
+<img width="706" height="228" alt="image" src="https://github.com/user-attachments/assets/c9c48e4d-c5a0-4151-8956-95f769807bb9" />
+
+Penalizaciones duras (Penalizaciones altas)
+
+1. Respetar clases fijas
+
+<img width="611" height="115" alt="image" src="https://github.com/user-attachments/assets/74e31dc0-0ee5-4d5b-a5ac-ee6fdf09dc6d" />
+
+2. Conteos exactos de actividades
+
+<img width="708" height="143" alt="image" src="https://github.com/user-attachments/assets/c807f6db-c720-4aaa-8aab-29a7c7d81fce" />
+
+3. Al Menos 1 LIBRE por Día
+
+<img width="682" height="129" alt="image" src="https://github.com/user-attachments/assets/d46cec7b-74ff-4d9d-859c-68da8a4a4298" />
+
+Penalizaciones blandas / Recompensas mayores
+
+1. Evitar GYM en días consecutivos
+
+<img width="717" height="291" alt="image" src="https://github.com/user-attachments/assets/541de87b-9c1e-4152-992f-509ef520da46" />
+
+2) Recompensar ESTUDIO contiguo
+
+<img width="684" height="165" alt="image" src="https://github.com/user-attachments/assets/32b9a301-1160-4a14-a86a-326de37ef03b" />
+
+3) Penalizar “islas” LIBRE entre actividades
+
+<img width="676" height="295" alt="image" src="https://github.com/user-attachments/assets/18601171-58e8-437a-b0f4-bbf165b83b80" />
+
+4) Recompensar OCIO en fin de semana
+
+<img width="824" height="179" alt="image" src="https://github.com/user-attachments/assets/45a2674c-22de-4603-8d57-2cf4ddd9bd62" />
+
+Calculo Final de fitness 
+<img width="576" height="38" alt="image" src="https://github.com/user-attachments/assets/41051089-f140-4ba0-84c1-db966e3b4892" />
