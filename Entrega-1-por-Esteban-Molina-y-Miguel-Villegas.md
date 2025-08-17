@@ -165,250 +165,10 @@ Y es **consistente** porque al mover una ficha, la diferencia de heurística es 
 ***
 
 ## Paso 5: Desarrollo del código
-El código que contiene la solución del problema se encuentra en el siguiente link: https://github.com/emolinam31/Inteligencia-Artificial/blob/main/Entrega1/Agent/main.py
 
 ***
 
 ## Paso 6: Presentación de resultados
-Un ejemplo de la ejecución del código es el siguiente:
-
-```plaintext
-Estado inicial del 8-puzzle:
-+---+---+---+
-| 5 | 8 |   |
-+---+---+---+
-| 2 | 7 | 3 |
-+---+---+---+
-| 4 | 6 | 1 |
-+---+---+---+
-
-Resolviendo con A*...
-Solución encontrada en 22 pasos:
-Costo: 22
-
-Estado inicial:
-+---+---+---+
-| 5 | 8 |   |
-+---+---+---+
-| 2 | 7 | 3 |
-+---+---+---+
-| 4 | 6 | 1 |
-+---+---+---+
-
-Paso 1: Movimiento Abajo
-+---+---+---+
-| 5 | 8 | 3 |
-+---+---+---+
-| 2 | 7 |   |
-+---+---+---+
-| 4 | 6 | 1 |
-+---+---+---+
-
-Paso 2: Movimiento Abajo
-+---+---+---+
-| 5 | 8 | 3 |
-+---+---+---+
-| 2 | 7 | 1 |
-+---+---+---+
-| 4 | 6 |   |
-+---+---+---+
-
-Paso 3: Movimiento Izquierda
-+---+---+---+
-| 5 | 8 | 3 |
-+---+---+---+
-| 2 | 7 | 1 |
-+---+---+---+
-| 4 |   | 6 |
-+---+---+---+
-
-Paso 4: Movimiento Arriba
-+---+---+---+
-| 5 | 8 | 3 |
-+---+---+---+
-| 2 |   | 1 |
-+---+---+---+
-| 4 | 7 | 6 |
-+---+---+---+
-
-Paso 5: Movimiento Arriba
-+---+---+---+
-| 5 |   | 3 |
-+---+---+---+
-| 2 | 8 | 1 |
-+---+---+---+
-| 4 | 7 | 6 |
-+---+---+---+
-
-Paso 6: Movimiento Izquierda
-+---+---+---+
-|   | 5 | 3 |
-+---+---+---+
-| 2 | 8 | 1 |
-+---+---+---+
-| 4 | 7 | 6 |
-+---+---+---+
-
-Paso 7: Movimiento Abajo
-+---+---+---+
-| 2 | 5 | 3 |
-+---+---+---+
-|   | 8 | 1 |
-+---+---+---+
-| 4 | 7 | 6 |
-+---+---+---+
-
-Paso 8: Movimiento Abajo
-+---+---+---+
-| 2 | 5 | 3 |
-+---+---+---+
-| 4 | 8 | 1 |
-+---+---+---+
-|   | 7 | 6 |
-+---+---+---+
-
-Paso 9: Movimiento Derecha
-+---+---+---+
-| 2 | 5 | 3 |
-+---+---+---+
-| 4 | 8 | 1 |
-+---+---+---+
-| 7 |   | 6 |
-+---+---+---+
-
-Paso 10: Movimiento Arriba
-+---+---+---+
-| 2 | 5 | 3 |
-+---+---+---+
-| 4 |   | 1 |
-+---+---+---+
-| 7 | 8 | 6 |
-+---+---+---+
-
-Paso 11: Movimiento Derecha
-+---+---+---+
-| 2 | 5 | 3 |
-+---+---+---+
-| 4 | 1 |   |
-+---+---+---+
-| 7 | 8 | 6 |
-+---+---+---+
-
-Paso 12: Movimiento Abajo
-+---+---+---+
-| 2 | 5 | 3 |
-+---+---+---+
-| 4 | 1 | 6 |
-+---+---+---+
-| 7 | 8 |   |
-+---+---+---+
-
-Paso 13: Movimiento Izquierda
-+---+---+---+
-| 2 | 5 | 3 |
-+---+---+---+
-| 4 | 1 | 6 |
-+---+---+---+
-| 7 |   | 8 |
-+---+---+---+
-
-Paso 14: Movimiento Izquierda
-+---+---+---+
-| 2 | 5 | 3 |
-+---+---+---+
-| 4 | 1 | 6 |
-+---+---+---+
-|   | 7 | 8 |
-+---+---+---+
-
-Paso 15: Movimiento Arriba
-+---+---+---+
-| 2 | 5 | 3 |
-+---+---+---+
-|   | 1 | 6 |
-+---+---+---+
-| 4 | 7 | 8 |
-+---+---+---+
-
-Paso 16: Movimiento Derecha
-+---+---+---+
-| 2 | 5 | 3 |
-+---+---+---+
-| 1 |   | 6 |
-+---+---+---+
-| 4 | 7 | 8 |
-+---+---+---+
-
-Paso 17: Movimiento Arriba
-+---+---+---+
-| 2 |   | 3 |
-+---+---+---+
-| 1 | 5 | 6 |
-+---+---+---+
-| 4 | 7 | 8 |
-+---+---+---+
-
-Paso 18: Movimiento Izquierda
-+---+---+---+
-|   | 2 | 3 |
-+---+---+---+
-| 1 | 5 | 6 |
-+---+---+---+
-| 4 | 7 | 8 |
-+---+---+---+
-
-Paso 19: Movimiento Abajo
-+---+---+---+
-| 1 | 2 | 3 |
-+---+---+---+
-|   | 5 | 6 |
-+---+---+---+
-| 4 | 7 | 8 |
-+---+---+---+
-
-Paso 20: Movimiento Abajo
-+---+---+---+
-| 1 | 2 | 3 |
-+---+---+---+
-| 4 | 5 | 6 |
-+---+---+---+
-|   | 7 | 8 |
-+---+---+---+
-
-Paso 21: Movimiento Derecha
-+---+---+---+
-| 1 | 2 | 3 |
-+---+---+---+
-| 4 | 5 | 6 |
-+---+---+---+
-| 7 |   | 8 |
-+---+---+---+
-
-Paso 22: Movimiento Derecha
-+---+---+---+
-| 1 | 2 | 3 |
-+---+---+---+
-| 4 | 5 | 6 |
-+---+---+---+
-| 7 | 8 |   |
-+---+---+---+
-
-
-Path de acciones para llegar al objetivo:
-==================================================
-
-Secuencia: ['Abajo', 'Abajo', 'Izquierda', 'Arriba', 'Arriba', 'Izquierda', 'Abajo', 'Abajo', 'Derecha', 'Arriba', 'Derecha', 'Abajo', 'Izquierda', 'Izquierda', 'Arriba', 'Derecha', 'Arriba', 'Izquierda', 'Abajo', 'Abajo', 'Derecha', 'Derecha']
-
-Camino: Abajo → Abajo → Izquierda → Arriba → Arriba → Izquierda → Abajo → Abajo → Derecha → Arriba → Derecha → Abajo → Izquierda → Izquierda → Arriba → Derecha → Arriba → Izquierda → Abajo → Abajo → Derecha → Derecha
-
-
-Estadísticas de búsqueda:
-==============================
-Nodos explorados: 736
-Longitud de la solución: 22 movimientos
-Costo total: 22
-Tiempo de ejecución: 0.0023 segundos
-```
 
 # Solución Problema 2 (GA): 
 
@@ -506,3 +266,51 @@ Penalizaciones blandas / Recompensas mayores
 
 Calculo Final de fitness 
 <img width="576" height="38" alt="image" src="https://github.com/user-attachments/assets/41051089-f140-4ba0-84c1-db966e3b4892" />
+
+## Descripcion de los elementos de nuestro GA
+### 1. Selección 
+<img width="482" height="111" alt="image" src="https://github.com/user-attachments/assets/a426d82f-f099-41d2-88a0-02f5c35cf037" />
+Como Funciona:
+1. Selecciona 3 individuos aleatorios de la población
+2. Evalúa el fitness de cada uno
+3. Retorna el mejor de los 3
+Ejemplo:
+<img width="603" height="283" alt="image" src="https://github.com/user-attachments/assets/835c57d4-bae9-41a7-8ff6-0979e6089d6e" />
+
+
+### 2. Cruce
+<img width="736" height="228" alt="image" src="https://github.com/user-attachments/assets/5834e9d7-671e-421e-9cd4-dfb742440c30" />
+Como Funciona:
+1. Probabilidad de cruce: 80% de probabilidad de realizar cruce
+2. Selecciona 2 puntos aleatorios en el genoma
+3. Combina segmentos de ambos padres
+4. Repara el hijo para mantener factibilidad
+
+Ejemplo:
+<img width="782" height="151" alt="image" src="https://github.com/user-attachments/assets/89222bc0-444d-4288-b694-ed0c3514cc97" />
+
+### 3. Mutación
+<img width="812" height="517" alt="image" src="https://github.com/user-attachments/assets/14371241-d728-4953-9d79-ac918862608d" />
+Tipos de Mutación
+1. Swap (Intercambio)
+Selecciona un día aleatorio
+Intercambia 2 bloques dentro del mismo día
+Respetando clases fijas
+2. Reasignación
+Selecciona una posición aleatoria
+Cambia la actividad por una nueva
+Respetando clases fijas
+
+Ejemplo: 
+<img width="821" height="343" alt="image" src="https://github.com/user-attachments/assets/3994e68d-7dbd-41ef-9dff-b576c7f7ea19" />
+
+### 4. Criterio de Parada
+<img width="773" height="268" alt="image" src="https://github.com/user-attachments/assets/34f74f74-118b-458c-8be6-4e55619d2417" />
+Criterios de Parada Implementados
+1. Generaciones Fijas
+200 generaciones como límite principal
+Balance tiempo/calidad: Suficiente para convergencia
+2. Monitoreo de Progreso
+<img width="699" height="62" alt="image" src="https://github.com/user-attachments/assets/09c8cef4-eb38-427d-9078-0126b63bfa01" />
+
+
