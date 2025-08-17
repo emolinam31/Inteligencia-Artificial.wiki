@@ -183,4 +183,11 @@ Vamos a establecer la duracion de las actividades a partir de bloques equivalent
 ## Tipo de problema
 Nuestro problema seleccionado es un problema de *programacion* debido a que se deben ordenar, organizar y optimizar una serie de bloques horarios en base a unos recursos limitados que en este caso son las horas semanales asignadas a cada actividad definida en la descripción del problema.
 
-##
+## Argumentación y Sustentación de efectividad 
+- Búsqueda combinatoria enorme. Hay 56 bloques; 25 quedan fijos para CLASE, así que ~31 bloques son asignables entre {GYM,ESTUDIO,OCIO,LIBRE}. El espacio aproximado es 4^{31}\approx 4.6\times 10^{18} configuraciones → un método exacto es inviable.
+- Restricciones y preferencias múltiples. Tienes restricciones duras (clases fijas, cuotas de GYM y ESTUDIO, ≥1 LIBRE/día) y preferencias suaves (evitar GYM en días consecutivos, premiar ESTUDIO contiguo, priorizar OCIO en finde). Los GA permiten mezclar penalizaciones y recompensas y reparar soluciones tras operadores aleatorios.
+- Problema típico de scheduling NP-difícil. Los GA encuentran buenas soluciones factibles en tiempos razonables sin requerir derivadas ni convexidad.
+- Flexibilidad. Ajustar pesos/condiciones es sencillo (p. ej., endurecer “no consecutivos”, cambiar cuotas, etc.).
+
+## Representación de la solución 
+
