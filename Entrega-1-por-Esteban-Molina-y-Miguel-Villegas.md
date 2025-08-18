@@ -334,34 +334,32 @@ Criterios de Parada Implementados
 # Análisis Final y Conclusiones
 
 ## Problema 1: 8-puzzle con algoritmos de búsqueda
-En el primer problema exploramos un **agente de búsqueda** aplicado al clásico rompecabezas 8-puzzle.  
-El análisis de algoritmos (BFS, A* y Branch and Bound) nos permitió concluir que:
+En el primer problema exploramos un **agente de búsqueda** aplicado al 8-puzzle.  El análisis de algoritmos (BFS, A* y Branch and Bound) nos permitió concluir que:
 
 - **BFS** es completo y óptimo cuando el costo es uniforme, pero se vuelve ineficiente en memoria y tiempo conforme aumenta la profundidad de la solución.  
 - **Branch and Bound** es más eficiente que BFS gracias a la poda, y puede garantizar soluciones óptimas, aunque su rendimiento depende del orden en que se exploren los nodos.  
 - **A\*** resultó el más adecuado en este contexto, ya que, al usar una heurística admisible (distancia Manhattan), ofrece completitud y optimalidad con un balance razonable entre tiempo y memoria.  
 
-La implementación práctica demostró que A\* es capaz de resolver configuraciones complejas en pocos milisegundos y con un número limitado de nodos explorados (736 en el ejemplo). Esto confirma la importancia de contar con **buenas heurísticas** para guiar la búsqueda en problemas combinatorios.
+La implementación práctica demostró que A\* es capaz de resolver configuraciones complejas en pocos milisegundos y con un número limitado de nodos explorados (736 en el ejemplo). Esto confirma la importancia de contar con buenas heurísticas para guiar la búsqueda en problemas combinatorios.
 
 ---
 
 ## Problema 2: Generación de horarios con Algoritmo Genético
-El segundo problema abordó la **planificación de horarios semanales**, un caso de asignación combinatoria con restricciones duras y blandas.  
-En este caso, los **algoritmos genéticos (GA)** fueron una opción ideal porque:
+El segundo problema abordó la planificación de horarios semanales, un caso de asignación combinatoria con restricciones duras y blandas. En este caso, los algoritmos genéticos (GA) fueron una opción ideal porque:
 
-- El espacio de búsqueda es gigantesco (5^56 combinaciones posibles), lo que hace inviable un método exacto.  
-- El GA logra un **balance entre exploración y explotación** gracias a operadores como selección, cruce, mutación y elitismo.  
+- El espacio de búsqueda es muy grande (5^56 combinaciones posibles), lo que hace inviable un método exacto.  
+- El GA logra un balance entre exploración y explotación gracias a operadores como selección, cruce, mutación y elitismo.  
 - La representación mediante cromosomas permitió modelar fácilmente actividades fijas (clases) y variables (ocio, estudio, gimnasio).  
 - La función de fitness combinó penalizaciones y recompensas para cumplir restricciones (asistencia obligatoria, horas mínimas de estudio, sesiones de gimnasio no consecutivas) y preferencias (ocio en fines de semana, estudio contiguo).  
 
-Con esto, el GA mostró ser una técnica flexible y robusta para problemas de planificación donde se buscan **soluciones satisfactorias y realistas** más que soluciones exactas.
+Con esto, el GA mostró ser una técnica flexible y adecuada para problemas de planificación donde se buscan soluciones satisfactorias y realistas más que soluciones exactas.
 
 ---
 
 ## Conclusiones Generales
-- Ambos problemas muestran cómo los **agentes de IA** pueden modelarse a partir de la **formulación del espacio de estados** y el uso de **estrategias de búsqueda u optimización**.  
+- Ambos problemas muestran cómo los agentes de IA pueden modelarse a partir de la formulación del espacio de estados y el uso de estrategias de búsqueda u optimización.  
 - El **8-puzzle** ejemplifica problemas de búsqueda en espacios discretos y finitos, donde la calidad de la heurística es clave para el rendimiento.  
-- El **problema de horarios** representa un escenario realista de **optimización combinatoria**, donde los métodos exactos son impracticables y los **algoritmos evolutivos** ofrecen soluciones viables.  
-- En conjunto, estos ejercicios refuerzan la idea de que **no existe un único algoritmo universalmente mejor**, sino que la **naturaleza del problema** debe guiar la selección del enfoque (búsqueda exacta, heurística o metaheurística).  
+- El **problema de horarios** representa un escenario realista de optimización combinatoria, donde los métodos exactos son casi que inútiles y los algoritmos evolutivos ofrecen soluciones viables.  
+- Estos problemas muestran cómo no existe un único algoritmo universalmente mejor, sino que la naturaleza del problema debe guiar la selección del enfoque (búsqueda exacta, heurística o metaheurística).  
 
-En resumen, el trabajo permitió aplicar de forma práctica conceptos de búsqueda y optimización vistos en clase, comprobando cómo la teoría se traduce en agentes capaces de resolver problemas complejos del mundo real.
+En resumen, el trabajo permitió aplicar de forma práctica conceptos de búsqueda y optimización vistos en clase, viendo cómo la teoría se puede mostrar en agentes capaces de resolver problemas complejos del mundo real.
