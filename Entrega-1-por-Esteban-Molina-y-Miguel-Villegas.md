@@ -256,6 +256,7 @@ Penalizaciones blandas / Recompensas mayores
 
 <img width="684" height="165" alt="image" src="https://github.com/user-attachments/assets/32b9a301-1160-4a14-a86a-326de37ef03b" />
 
+
 3) Penalizar “islas” LIBRE entre actividades
 
 <img width="676" height="295" alt="image" src="https://github.com/user-attachments/assets/18601171-58e8-437a-b0f4-bbf165b83b80" />
@@ -265,21 +266,27 @@ Penalizaciones blandas / Recompensas mayores
 <img width="824" height="179" alt="image" src="https://github.com/user-attachments/assets/45a2674c-22de-4603-8d57-2cf4ddd9bd62" />
 
 Calculo Final de fitness 
+
 <img width="576" height="38" alt="image" src="https://github.com/user-attachments/assets/41051089-f140-4ba0-84c1-db966e3b4892" />
 
 ## Descripcion de los elementos de nuestro GA
 ### 1. Selección 
+
 <img width="482" height="111" alt="image" src="https://github.com/user-attachments/assets/a426d82f-f099-41d2-88a0-02f5c35cf037" />
+
 Como Funciona:
 1. Selecciona 3 individuos aleatorios de la población
 2. Evalúa el fitness de cada uno
 3. Retorna el mejor de los 3
 Ejemplo:
+
 <img width="603" height="283" alt="image" src="https://github.com/user-attachments/assets/835c57d4-bae9-41a7-8ff6-0979e6089d6e" />
 
-
 ### 2. Cruce
+
 <img width="736" height="228" alt="image" src="https://github.com/user-attachments/assets/5834e9d7-671e-421e-9cd4-dfb742440c30" />
+
+
 Como Funciona:
 1. Probabilidad de cruce: 80% de probabilidad de realizar cruce
 2. Selecciona 2 puntos aleatorios en el genoma
@@ -287,30 +294,40 @@ Como Funciona:
 4. Repara el hijo para mantener factibilidad
 
 Ejemplo:
+
 <img width="782" height="151" alt="image" src="https://github.com/user-attachments/assets/89222bc0-444d-4288-b694-ed0c3514cc97" />
 
 ### 3. Mutación
+
 <img width="812" height="517" alt="image" src="https://github.com/user-attachments/assets/14371241-d728-4953-9d79-ac918862608d" />
-Tipos de Mutación
+
+
+#### Tipos de Mutación
 1. Swap (Intercambio)
-Selecciona un día aleatorio
-Intercambia 2 bloques dentro del mismo día
-Respetando clases fijas
+- Selecciona un día aleatorio
+- Intercambia 2 bloques dentro del mismo día Respetando clases fijas
 2. Reasignación
-Selecciona una posición aleatoria
-Cambia la actividad por una nueva
-Respetando clases fijas
+- Selecciona una posición aleatoria
+- Cambia la actividad por una nueva
+- Respetando clases fijas
 
 Ejemplo: 
+
 <img width="821" height="343" alt="image" src="https://github.com/user-attachments/assets/3994e68d-7dbd-41ef-9dff-b576c7f7ea19" />
 
 ### 4. Criterio de Parada
+
+
 <img width="773" height="268" alt="image" src="https://github.com/user-attachments/assets/34f74f74-118b-458c-8be6-4e55619d2417" />
+
+
 Criterios de Parada Implementados
 1. Generaciones Fijas
-200 generaciones como límite principal
-Balance tiempo/calidad: Suficiente para convergencia
+- 200 generaciones como límite principal
+- Balance tiempo/calidad: Suficiente para convergencia
 2. Monitoreo de Progreso
+
+
 <img width="699" height="62" alt="image" src="https://github.com/user-attachments/assets/09c8cef4-eb38-427d-9078-0126b63bfa01" />
 
 
