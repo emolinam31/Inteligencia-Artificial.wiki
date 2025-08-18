@@ -334,7 +334,7 @@ Criterios de Parada Implementados
 # Análisis Final y Conclusiones
 
 ## Problema 1: 8-puzzle con algoritmos de búsqueda
-En el primer problema exploramos un **agente de búsqueda** aplicado al 8-puzzle.  El análisis de algoritmos (BFS, A* y Branch and Bound) nos permitió concluir que:
+En el primer problema exploramos un agente de búsqueda aplicado al 8-puzzle.  El análisis de algoritmos (BFS, A* y Branch and Bound) nos permitió concluir que:
 
 - **BFS** es completo y óptimo cuando el costo es uniforme, pero se vuelve ineficiente en memoria y tiempo conforme aumenta la profundidad de la solución.  
 - **Branch and Bound** es más eficiente que BFS gracias a la poda, y puede garantizar soluciones óptimas, aunque su rendimiento depende del orden en que se exploren los nodos.  
