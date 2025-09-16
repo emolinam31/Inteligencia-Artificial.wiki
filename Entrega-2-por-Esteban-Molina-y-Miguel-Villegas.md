@@ -22,3 +22,5 @@
 > - Algunas columnas combinan información (ej. ScreenResolution incluye resolución y si es táctil; Memory combina HDD y SSD).
 
 > El objetivo del dataset es servir como benchmark para educación con problemas de Machine Learning en predicción de precios. Por lo que, los datos no fueron generados ni simulados, sino recopilados de fuentes abiertas en línea (e-commerce y catálogos), limpiados y consolidados manualmente para crear un dataset estructurado.
+
+# 2. Análisis Exploratorio de Datos (EDA)
