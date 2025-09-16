@@ -15,4 +15,9 @@ datos que siguieron los investigadores.
 
 * En el dataset se nos dan las siguientes características sobre las laptops:
 > - Compañía:
-- Producto:
+> - Producto:
+>
+>
+>
+>
+>
