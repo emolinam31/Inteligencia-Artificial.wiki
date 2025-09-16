@@ -18,4 +18,4 @@ datos que siguieron los investigadores.
 > - **GPU:** Categórica nominal (de alta cardinalidad)
 > - **Sistema Operativo:** Categórica nominal
 > - **Peso:** Numérica continua (mal representada)
-> - **Precio en euros (target):** Numérica continua; es la variable objetivo/dependiente en el modelo de predicción (regresión)
+> - **Precio en euros (target):** Numérica continua; es la variable objetivo/dependiente en el modelo de predicción
