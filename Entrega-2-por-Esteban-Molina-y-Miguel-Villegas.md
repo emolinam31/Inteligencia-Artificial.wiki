@@ -14,15 +14,15 @@ datos que siguieron los investigadores.
 * En este caso estamos ante un problema de regresión, donde no buscamos mapear una muestra a una clase específica a partir de las caracteristicas de dicha muestra; sino que lo que se busca es asignar un valor númerico a la muestra, es decir, buscaremos que con el algoritmo aplicado se prediga un valor continuo basado en las características de la entrada. En este caso específico, el target o variable objetivo que buscaremos predecir es el precio de una laptop a partir sus especificaciones o componentes, como lo pueden ser su compañía, pantalla, cpu o gpu. 
 
 * En el dataset se nos dan las siguientes características sobre las laptops:
-> - Compañía:
-> - Producto:
-> - Tipo:
-> - Pulgadas:
-> - Resolución:
-> - CPU:
-> - RAM:
-> - Almacenamiento:
-> - GPU:
-> - Sistema Operativo:
-> - Peso:
-> - Precio (euros):
+> - **Compañía:**
+> - **Producto:**
+> - **Tipo:**
+> - **Pulgadas:**
+> - **Resolución:**
+> - **CPU:**
+> - **RAM:**
+> - **Almacenamiento:**
+> - **GPU:**
+> - **Sistema Operativo:**
+> - **Peso:**
+> - **Precio en euros (target):**
