@@ -31,3 +31,14 @@ Realice un EDA completo sobre el dataset:
 - Relación entre variables predictoras y el target.
 
 Cada gráfico o estadística debe ir acompañado de una interpretación detallada, en la cual explique qué información aporta al problema de ML. Utilice librerías como pandas, numpy, matplotlib y seaborn.
+
+# 3. Procesamiento de Datos
+Aplique buenas prácticas de procesamiento y limpieza de datos:
+- Manejo de valores nulos.
+- Codificación de variables categóricas.
+- Normalización o estandarización si aplica.
+- Reducción de dimensionalidad si se justifica.
+Implemente un pipeline de procesamiento con scikit-learn. 
+
+Divida los datos en X_train, X_val y X_test con proporciones
+justificadas (ej. 70/15/15).
