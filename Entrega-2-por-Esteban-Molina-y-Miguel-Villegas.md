@@ -29,4 +29,5 @@ Realice un EDA completo sobre el dataset:
 - Estadísticos descriptivos.
 - Correlaciones entre variables.
 - Relación entre variables predictoras y el target.
+
 Cada gráfico o estadística debe ir acompañado de una interpretación detallada, en la cual explique qué información aporta al problema de ML. Utilice librerías como pandas, numpy, matplotlib y seaborn.
