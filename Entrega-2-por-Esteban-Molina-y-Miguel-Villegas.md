@@ -19,3 +19,9 @@ datos que siguieron los investigadores.
 > - **Sistema Operativo:** Categórica nominal
 > - **Peso:** Numérica continua (mal representada)
 > - **Precio en euros (target):** Numérica continua; es la variable objetivo/dependiente en el modelo de predicción
+
+3. El dataset fue construido con información pública disponible en sitios de venta en línea y los catálogos de los fabricantes. Este incluye 1303 laptops con sus componentes y precios en euros. Cada registro corresponde a un modelo de laptop comercializado en Europa. El dataset fue limpiado y estandarizado manualmente, ya que:
+- Variables como RAM, Peso y Memoria estaban en formato mixto (números + unidades) y fueron uniformadas (ej. “8GB”, “2.1kg”).
+- Algunas columnas combinan información (ej. ScreenResolution incluye resolución y si es táctil; Memory combina HDD y SSD).
+
+El objetivo del dataset es servir como benchmark para educación con problemas de Machine Learning en predicción de precios. Por lo que, los datos no fueron generados ni simulados, sino recopilados de fuentes abiertas en línea (e-commerce y catálogos), limpiados y consolidados manualmente para crear un dataset estructurado.
