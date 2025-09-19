@@ -133,3 +133,34 @@ Implemente un pipeline de procesamiento con scikit-learn.
 
 Divida los datos en X_train, X_val y X_test con proporciones
 justificadas (ej. 70/15/15).
+
+# 4. ENtrenamiento de modelos
+
+# 5. 
+
+# 6. Investigación de estrategias alternativas.
+## Posibles Estrategias
+### *K-Fold*
+- Divide los datos en k particiones del mismo tamaño; en cada iteración usa una partición como validación y el resto para entrenar, rotando hasta usar todas.
+- Promedia la métrica obtenida en las k ejecuciones, lo que reduce la varianza asociada a una sola separación.
+- Permite estimar incertidumbre (varianza/desviación de la métrica) y facilita seleccionar hiperparámetros explorando distintas opciones en cada pliegue.
+- Con k=5 o k=10 suele equilibrar bien sesgo/varianza y costo computacional; con 1303 muestras, cada pliegue tendría ~260 o ~130 ejemplos respectivamente, suficiente para una evaluación estable.
+
+### *Leave-One-Out (LOOCV)*
+
+- Caso límite donde k = número de observaciones; entrena 1303 modelos dejando una muestra fuera cada vez.
+- Usa casi todos los datos para entrenar en cada iteración, por lo que el sesgo estimado es muy bajo; la métrica promedio es cercana a evaluar en datos verdaderamente nuevos.
+- Coste computacional alto: 1303 entrenamientos por cada algoritmo/hiperpar configurado. Aun así, si los modelos son ligeros (p.ej., regresiones lineales), puede ser factible; si son pesados (ensembles, redes) resultará costoso.
+- Menor varianza que hold-out pero puede ser muy sensible a outliers concretos (cada iteración se evalúa en un único punto).
+
+## Aplicabilidad a nuestro dataset laptop_price.csv
+### *K-Fold* 
+Esta estrategia es totalmente apropiada; elegir k=5 o k=10 daría estimaciones robustas sin exceder los recursos.
+### *LOOCV*
+Esta estrategia tambien se puede aplicar, sin embargo esta estrategia evaluaría correctamente si el tiempo de entrenamiento de nuestro modelo lo permite; para algoritmos costosos o múltiples rondas de tuning puede ser impráctico. Por lo que podemos decir que para nuestro dataset no es completamente recomendado.
+
+## Beneficios frente a train/val/test.
+- Reduce la dependencia de una sola partición: una división única puede sobreestimar o subestimar el desempeño según el azar; LOOCV promedia múltiples particiones.
+- Usa más datos para entrenamiento por iteración (especialmente LOOCV), lo que suele mejorar la calidad de los modelos finales y la estabilidad de los hiperparámetros elegidos.
+- Proporciona intervalos de desempeño (media ± desviación), útiles para comparar modelos con más rigor estadístico.
+El esquema tradicional es más rápido y sencillo; sigue siendo útil cuando el dataset es muy grande o el tiempo/calculo es crítico. En datasets medianos como este, K-Fold ofrece una relación costo-beneficio superior, mientras que LOOCV se reserva para casos con pocas muestras o modelos muy baratos.
