@@ -135,6 +135,45 @@ Divida los datos en X_train, X_val y X_test con proporciones
 justificadas (ej. 70/15/15).
 
 # 4. ENtrenamiento de modelos
+## Resultados en metricas de entrenamiento
+### RandomForest
+### <img width="623" height="107" alt="image" src="https://github.com/user-attachments/assets/16f9a4c4-9025-4688-93cb-d38fdf17a303" />
+------------------------------
+### KNN
+### <img width="590" height="94" alt="image" src="https://github.com/user-attachments/assets/9373fbcc-6688-4001-b8e7-de4edcc64694" />
+------------------------------
+### DNN 
+### <img width="623" height="94" alt="image" src="https://github.com/user-attachments/assets/f607e204-8d2d-42bf-8979-de1f4dfa5d1b" />
+
+## Tabla comparativa en Test
+## <img width="688" height="281" alt="image" src="https://github.com/user-attachments/assets/08ff3b5c-c356-4150-9d2c-f9491bab57c4" />
+
+## Modelo con con mejor desempeño
+RandomForest fue el modelo con mejor desempeño general, con un R² = 0.7931 en el conjunto de test, seguido de Ridge (0.7627) y DNN (0.7497). También tiene el menor MAE (210.48€) y RMSE (343.60€) en test.
+## Overfitting o underfitting presente?
+### Overfitting
+- KNN: Muestra overfitting severo
+
+Entrenamiento: R² = 0.988 (excelente)
+Validación: R² = 0.783 (caída significativa)
+Test: R² = 0.646 (caída drástica)
+- RandomForest: Overfitting moderado
+
+Entrenamiento: R² = 0.962
+Validación: R² = 0.859 (caída notable)
+Test: R² = 0.793 (caída adicional)
+
+## Mejor modelo para producción 
+RandomForest seria la seleccion debido a:
+1. Mejor performance en test: R² = 0.793 y menores errores (MAE y RMSE)
+2. Interpretabilidad: Permite analizar importancia de features
+3. Robustez: Maneja bien valores atípicos y missing values
+4. Overfitting manejable: Aunque presenta overfitting, su rendimiento en test sigue siendo el mejor
+
+
+
+
+
 
 # 5. 
 
