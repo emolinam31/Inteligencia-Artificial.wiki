@@ -134,7 +134,7 @@ Implemente un pipeline de procesamiento con scikit-learn.
 Divida los datos en X_train, X_val y X_test con proporciones
 justificadas (ej. 70/15/15).
 
-# 4. ENtrenamiento de modelos
+# 4. Entrenamiento de modelos
 ## Resultados en metricas de entrenamiento
 ### RandomForest
 ### <img width="623" height="107" alt="image" src="https://github.com/user-attachments/assets/16f9a4c4-9025-4688-93cb-d38fdf17a303" />
@@ -149,7 +149,9 @@ justificadas (ej. 70/15/15).
 ## <img width="688" height="281" alt="image" src="https://github.com/user-attachments/assets/08ff3b5c-c356-4150-9d2c-f9491bab57c4" />
 
 ## Modelo con con mejor desempeño
-RandomForest fue el modelo con mejor desempeño general, con un R² = 0.7931 en el conjunto de test, seguido de Ridge (0.7627) y DNN (0.7497). También tiene el menor MAE (210.48€) y RMSE (343.60€) en test.
+RandomForest fue el modelo con mejor desempeño en test, con un R² = 0.7931 en el conjunto de test, seguido de Ridge (0.7627) y DNN (0.7497). También tiene el menor MAE (210.48€) y RMSE (343.60€) en test.
+
+Mientras que en entrenamiento y validación se puede apreciar que fueron otros modelos los que obtuvieron un mejor desempeño, como: el KNN, aunque el random forest tuvo unas "puntuaciones" o métricas muy similares.
 ## Overfitting o underfitting presente?
 ### Overfitting
 - KNN: Muestra overfitting severo
@@ -175,7 +177,20 @@ RandomForest seria la seleccion debido a:
 
 
 
-# 5. 
+# 5. Prueba con muestra artificial.
+**La muestra artificial definida es la siguiente:**
+
+<img width="1006" height="394" alt="Captura de pantalla 2025-09-21 a la(s) 14 31 47" src="https://github.com/user-attachments/assets/dc3ddb59-aa2f-4211-b370-92e0f35f5434" />
+
+**Resultado:**
+<img width="1110" height="79" alt="Captura de pantalla 2025-09-21 a la(s) 14 32 06" src="https://github.com/user-attachments/assets/a56781c8-a5cb-482b-9c83-f0e932f2de8c" />
+
+
+**¿Tiene sentido?**
+Las características definidas para la laptop nos llevan a concluir que esta es una de "alta gama" debido a: su marca (Dell), su modelo (Ultrabook), su resolución (4k), su RAM (16GB) y su almacenamiento (SSD de 1024 GB). Estas son características propias de una laptop que debería tener un precio alto; sobre todo si consideramos la matriz de correlaciones presentada, donde las características que más incidencia tienen en el precio son la RAM, almacenamiento, y resolución; al igual que si consideramos la marca definida. Por lo tanto, el precio predicho de 2456 euros, es uno razonable para una laptop con estas especificaciones.
+
+**¿Qué pasaría si modificaramos una o más variables?**
+En caso de que deseemos cambiar alguna de las variables definidas en la muestra artificial, el modelo volverá a preprocesar y estimar con esos nuevos valores. Por lo que podremos "jugar" con estas para buscar obtener resultados o predicciones diferentes en el precio, ya que si volvemos a la muestra en una de "gama baja", se podría suponer que el precio predicho disminuiría considerablemente.
 
 # 6. Investigación de estrategias alternativas.
 ## Posibles Estrategias
